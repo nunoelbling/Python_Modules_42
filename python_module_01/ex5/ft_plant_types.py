@@ -1,26 +1,27 @@
+#!/usr/bin/env python3
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self._height = height
         self._age = age
 
-    def show(self):
+    def show(self) -> None:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
-    def grow(self, amount: float):
+    def grow(self, amount: float) -> None:
         self._height += amount
 
-    def age_plant(self, days: int = 1):
+    def age_plant(self, days: int = 1) -> None:
         self._age += days
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
         self.is_bloomed = False
 
-    def bloom(self):
+    def bloom(self) -> None:
         self.is_bloomed = True
         print(f"Color: {self.color}")
         if self.is_bloomed:
@@ -32,17 +33,17 @@ class Flower(Plant):
 class Tree(Plant):
     def __init__(
         self, name: str, height: float, age: int, trunk_diameter: float
-    ):
+    ) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         print(
             f"Tree {self.name} now produces a shade of "
             f"{self._height}cm long and {self.trunk_diameter}cm wide."
         )
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
@@ -55,12 +56,12 @@ class Vegetable(Plant):
         age,
         harvest_season: str,
         nutritional_value: int = 0,
-    ):
+    ) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Harvest season: {self.harvest_season}")
         print(f"Nutritional value: {self.nutritional_value}")

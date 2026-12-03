@@ -1,53 +1,54 @@
+#!/usr/bin/env python3
 class Plant:
     @staticmethod
     def check_year_old(days: int) -> bool:
         return days > 365
 
     @classmethod
-    def anonymous_plant(cls):
+    def anonymous_plant(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
     class Stats:
-        def __init__(self):
-            self.grow_calls = 0
-            self.age_calls = 0
-            self.show_calls = 0
+        def __init__(self) -> None:
+            self.grow_calls: int = 0
+            self.age_calls: int = 0
+            self.show_calls: int = 0
 
-        def display(self):
+        def display(self) -> None:
             print(
                 f"Stats: {self.grow_calls} grow, {self.age_calls} "
                 f"age, {self.show_calls} show"
             )
 
-    def __init__(self, name: str, height: float, age: int, *args, **kwargs):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self._height = height
         self._age = age
         self.stats = self.Stats()
 
-    def show(self):
+    def show(self) -> None:
         self.stats.show_calls += 1
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
-    def grow(self, amount: float):
+    def grow(self, amount: float) -> None:
         self.stats.grow_calls += 1
         self._height += amount
 
-    def age_plant(self, days: int = 1):
+    def age_plant(self, days: int = 1) -> None:
         self.stats.age_calls += 1
         self._age += days
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
         self.is_bloomed = False
 
-    def bloom(self):
+    def bloom(self) -> None:
         self.is_bloomed = True
 
-    def show(self):
+    def show(self) -> None:
         self.stats.show_calls += 1
         print(f"{self.name}: {self._height}cm, {self._age} days old")
         print(f"Color: {self.color}")
@@ -59,11 +60,11 @@ class Flower(Plant):
 
 class Tree(Plant):
     class TreeStats(Plant.Stats):
-        def __init__(self):
+        def __init__(self) -> None:
             super().__init__()
-            self.shade_calls = 0
+            self.shade_calls: int = 0
 
-        def display(self):
+        def display(self) -> None:
             print(
                 f"Stats: {self.grow_calls} grow, "
                 f"{self.age_calls} age, {self.show_calls} show"
@@ -72,39 +73,41 @@ class Tree(Plant):
 
     def __init__(
         self, name: str, height: float, age: int, trunk_diameter: float
-    ):
+    ) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
-        self.stats = self.TreeStats()
+        self.stats: Tree.TreeStats = self.TreeStats()
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         self.stats.shade_calls += 1
         print(
             f"Tree {self.name} now produces a shade of "
             f"{self._height}cm long and {self.trunk_diameter}cm wide."
         )
 
-    def show(self):
+    def show(self) -> None:
         self.stats.show_calls += 1
         print(f"{self.name}: {self._height}cm, {self._age} days old")
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
 
 class Seed(Flower):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(
+            self, name: str, height: float, age: int, color: str
+    ) -> None:
         super().__init__(name, height, age, color)
         self.seeds = 0
 
-    def bloom(self):
+    def bloom(self) -> None:
         super().bloom()
         self.seeds = 42
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Seeds: {self.seeds}")
 
 
-def display_statistics(plant: Plant):
+def display_statistics(plant: Plant) -> None:
     plant.stats.display()
 
 
