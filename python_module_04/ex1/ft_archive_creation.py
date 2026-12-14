@@ -5,7 +5,6 @@ from typing import IO
 
 
 def read_archive(filename: str) -> str | None:
-    """Reads an existing archive file and returns its content."""
     print(f"Accessing file '{filename}'")
     file: IO[str] | None = None
     try:
@@ -29,7 +28,6 @@ def read_archive(filename: str) -> str | None:
 
 
 def transform_content(content: str) -> str:
-    """Appends '#' at the end of each line while preserving newlines."""
     if not content:
         return ""
     lines = content.splitlines(keepends=True)
@@ -43,7 +41,6 @@ def transform_content(content: str) -> str:
 
 
 def save_archive(target_name: str, data: str) -> None:
-    """Creates or overwrites target_name with transformed archive data."""
     print(f"Saving data to '{target_name}'")
     file: IO[str] | None = None
     try:

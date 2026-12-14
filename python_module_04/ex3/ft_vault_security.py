@@ -6,7 +6,6 @@ def secure_archive(
     action: int | str = "read",
     content: str = "",
 ) -> tuple[bool, str]:
-    """Safely reads or writes a file using a with context manager."""
     is_write = action in ("write", "w", 1)
     is_read = action in ("read", "r", 0)
 
@@ -27,7 +26,6 @@ def secure_archive(
 
 
 def main() -> None:
-    """Demonstrates secure_archive() across read and write scenarios."""
     print("=== Cyber Archives Security ===")
 
     print("Using 'secure_archive' to read from a nonexistent file:")

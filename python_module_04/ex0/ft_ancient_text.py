@@ -5,7 +5,6 @@ from typing import IO
 
 
 def recover_file(filename: str) -> None:
-    """Opens a file, reads its content like cat, and closes it."""
     print(f"Accessing file '{filename}'")
     file: IO[str] | None = None
     try:
