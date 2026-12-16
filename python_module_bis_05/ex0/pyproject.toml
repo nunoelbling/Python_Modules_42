@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "the-codex-loading"
+version = "0.1.0"
+description = "Checking reagent dependencies and running matrix analysis"
+authors = ["Student <student@42.fr>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+numpy = ">=1.24.0"
+pandas = ">=2.0.0"
+matplotlib = ">=3.7.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
