@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
+from .elements import create_air
 
-from alchemy.potions import invisibility_potion, strength_potion
-
-__all__ = ["strength_potion", "invisibility_potion"]
+__all__ = ["create_air"]

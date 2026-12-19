@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
+from .light_spellbook import light_spell_allowed_ingredients
 
 
-def validate_light_ingredients(ingredients: str) -> str:
-    """Validate ingredients for light magic."""
-    cleaned = ingredients.strip()
-    if not cleaned:
-        return f"{ingredients} - INVALID"
-    return f"{cleaned} - VALID"
+def validate_ingredients(ingredients: str) -> str:
+    allowed = light_spell_allowed_ingredients()
+    lower = ingredients.lower()
+    if any(item in lower for item in allowed):
+        return f"{ingredients} - VALID"
+    return f"{ingredients} - INVALID"

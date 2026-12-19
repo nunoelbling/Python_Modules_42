@@ -1,14 +1,11 @@
-#!/usr/bin/env python3
+from elements import create_fire
 
-from alchemy.elements import create_air
-
-
-def lead_to_gold_recipe() -> str:
-    """Transmute lead into gold using air as catalyst."""
-    air = create_air()
-    return f"Lead transmuted into gold using {air.lower()}"
+from ..elements import create_air
+from ..potions import strength_potion
 
 
-def stone_to_silver_recipe() -> str:
-    """Transmute stone into silver."""
-    return "Stone transmuted into silver through distillation"
+def lead_to_gold() -> str:
+    return (
+        f"Recipe transmuting Lead to Gold: brew '{create_air()}' "
+        f"and '{strength_potion()}' mixed with '{create_fire()}'"
+    )

@@ -1,16 +1,13 @@
-#!/usr/bin/env python3
-
-from alchemy import invisibility_potion, strength_potion
-from alchemy.elements import create_air, create_earth
+import alchemy
 
 
 def main() -> None:
-    """Test package initialization and submodule imports."""
-    print("=== Alembic 1: Package & sub-module ===")
-    print(create_earth())
-    print(create_air())
-    print(strength_potion())
-    print(invisibility_potion())
+    print("=== Alembic 1 ===")
+    print("Accessing the alchemy module using 'import alchemy'")
+    print(f"Testing create_air: {alchemy.create_air()}")
+    print("\nNow show that not all functions can be reached")
+    print("This will raise an exception!")
+    print(f"Testing the hidden create_earth: {alchemy.create_earth()}")
 
 
 if __name__ == "__main__":
